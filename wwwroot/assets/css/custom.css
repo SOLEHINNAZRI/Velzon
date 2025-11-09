@@ -1,0 +1,7 @@
+.brand-name {
+    font-size: 17px; /* match the logo-lg height */
+    font-weight: 600; /* bold enough to balance the logo */
+    line-height: 1; /* keep it tight */
+    margin-left: 8px; /* spacing from logo image */
+    vertical-align: middle;
+}

@@ -1,0 +1,135 @@
+﻿<!-- ========== App Menu ========== -->
+<div class="app-menu navbar-menu >
+
+    <div class="card-body p-0">
+
+    <!-- LOGO -->
+    <div class="navbar-brand-box  app-menu navbar-menu bg-success text-white">
+        <!-- Dark Logo-->
+        <a href="@Url.Action("Index", "Dashboard")" class="logo logo-dark">
+            <span class="logo-sm">
+                <img src="~/assets/images/RPCMLOGO.png" alt="" height="22">
+            </span>
+            <span class="logo-lg">
+                <img src="~/assets/images/RPCMLOGO.png" alt="" height="17">
+            </span>
+        </a>
+        <!-- Light Logo-->
+        <a href="@Url.Action("Index", "Dashboard")" class="logo logo-light">
+            <span class="logo-sm">
+                <img src="~/assets/images/RPCMLOGO.png" alt="" height="22">
+            </span>
+            <span class="logo-lg">
+                <img src="~/assets/images/RPCMLOGO.png" alt="" height="17">
+            </span>
+        </a>
+        <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover" id="vertical-hover">
+            <i class="ri-record-circle-line"></i>
+        </button>
+    </div>
+
+    <div id="scrollbar">
+        <div class="container-fluid">
+
+            <div id="two-column-menu">
+            </div>
+            <ul class="navbar-nav" id="navbar-nav">
+            
+
+    <!-- Internal Links -->
+    <li class="nav-item">
+        <a class="nav-link menu-link" href="#sidebarInternal" data-bs-toggle="collapse"
+           role="button" aria-expanded="false" aria-controls="sidebarInternal">
+            <i class="ri-links-line"></i> <span data-key="t-internal">Internal Links</span>
+        </a>
+        <div class="collapse menu-dropdown" id="sidebarInternal">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item">
+                    <span class="dropdown-header">Systems & Tools</span>
+                    <a href="http://ithelpme.rpcm.com.my/" target="_blank" class="nav-link">ITHelpMe</a>
+                    <a href="http://bp1acmap014.rpcm.local:8080/webtop/" target="_blank" class="nav-link">DOCUMENTUM</a>
+                    <a href="http://bp1acmap013/" target="_blank" class="nav-link">RTWeb</a>
+                    <a href="http://ktnapa02/sites/cms" target="_blank" class="nav-link">iCON</a>
+                    <a href="http://bp1acmap011.rpcm.local/webmatrix/webclient/loginpage.aspx" target="_blank" class="nav-link">WebMatrix Access Report</a>
+                </li>
+
+                <li class="nav-item">
+                    <span class="dropdown-header">Departments</span>
+                    <a href="http://maint.rpcm.com.my/IC/" target="_blank" class="nav-link">I&C</a>
+                    <a href="http://eptw.rpcm.com.my/" target="_blank" class="nav-link">EPTW</a>
+                    <a href="http://maint.rpcm.com.my/Electrical/" target="_blank" class="nav-link">Electrical</a>
+                    <a href="http://hr.rpcm.com.my/sites/plex" target="_blank" class="nav-link">Plex</a>
+                    <a href="http://hsse.rpcm.com.my/Pages/Home.aspx" target="_blank" class="nav-link">Wasteport</a>
+                    <a href="https://ess.rpcm.com.my/" target="_blank" class="nav-link">ESS</a>
+                    <a href="http://opr.rpcm.com.my/" target="_blank" class="nav-link">Operation</a>
+                    <a href="http://tech.rpcm.com.my/" target="_blank" class="nav-link">Technical</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    <!-- Archive -->
+    <li class="nav-item">
+        <a class="nav-link menu-link" href="#sidebarArchive" data-bs-toggle="collapse"
+           role="button" aria-expanded="false" aria-controls="sidebarArchive">
+            <i class="ri-archive-line"></i> <span data-key="t-archive">Archive</span>
+        </a>
+        <div class="collapse menu-dropdown" id="sidebarArchive">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item"><a href="http://inside.rpcm.com.my/Pages/air.aspx" target="_blank" class="nav-link">Investigation Report</a></li>
+                <li class="nav-item"><a href="http://inside.rpcm.com.my/Pages/asr.aspx" target="_blank" class="nav-link">Staff Related</a></li>
+                <li class="nav-item"><a href="http://inside.rpcm.com.my/Pages/apn.aspx" target="_blank" class="nav-link">Plant Newsletter</a></li>
+                <li class="nav-item"><a href="http://inside.rpcm.com.my/Pages/ak.aspx" target="_blank" class="nav-link">KESUKA</a></li>
+                <li class="nav-item"><a href="http://inside.rpcm.com.my/Pages/alnd.aspx" target="_blank" class="nav-link">Learning and Development</a></li>
+            </ul>
+        </div>
+    </li>
+
+    <!-- Corporate Links -->
+    <li class="nav-item">
+        <a class="nav-link menu-link" href="#sidebarCorporate" data-bs-toggle="collapse"
+           role="button" aria-expanded="false" aria-controls="sidebarCorporate">
+            <i class="ri-building-line"></i> <span data-key="t-corporate">Corporate Links</span>
+        </a>
+        <div class="collapse menu-dropdown" id="sidebarCorporate">
+            <ul class="nav nav-sm flex-column">
+                <li class="nav-item"><a href="http://www.ril.com/" target="_blank" class="nav-link">Reliance</a></li>
+                <li class="nav-item"><a href="http://myportal.ril.com/irj/portal" target="_blank" class="nav-link">MyPortal</a></li>
+                <li class="nav-item"><a href="http://10.128.28.42/rpcm/html/index.html" target="_blank" class="nav-link">RPCM</a></li>
+                <li class="nav-item"><a href="http://www.recronmalaysia.com/" target="_blank" class="nav-link">Recron Malaysia</a></li>
+                <li class="nav-item"><a href="https://mail.ril.com/" target="_blank" class="nav-link">RIL Outlook Web Access</a></li>
+                <li class="nav-item"><a href="http://ircmsoverseas.ril.com/" target="_blank" class="nav-link">iRCMS</a></li>
+                <li class="nav-item"><a href="https://accessfirst.ril.com/acf/#/login" target="_blank" class="nav-link">Access First</a></li>
+                <li class="nav-item"><a href="https://sevafirst.ril.com/im/home/login" target="_blank" class="nav-link">SEVA First</a></li>
+            </ul>
+        </div>
+    </li>
+
+
+
+    <!-- Corporate Links -->
+    <li class="nav-item">
+        <a class="nav-link menu-link" href="#sidebarCorporate" data-bs-toggle="collapse"
+           role="button" aria-expanded="false" aria-controls="sidebarCorporate">
+            <i class="ri-building-line"></i> <span data-key="t-corporate">Links</span>
+        </a>
+        <div class="collapse menu-dropdown" id="sidebarCorporate">
+            <ul class="nav nav-sm flex-column">
+                 <ul class="nav nav-sm flex-column">
+                <li class="nav-item"><a href="/Dashboard/CAL" target="_blank" class="nav-link">Calendar</a></li>
+                <li class="nav-item"><a href="/Dashboard/blog" target="_blank" class="nav-link">Happenings</a></li>
+                 <li class="nav-item"><a href="/Dashboard/job" target="_blank" class="nav-link">Employee Details </a></li>
+            
+            </ul>
+        
+        </div>
+    </li>
+
+</ul>
+        <!-- Sidebar -->
+    </div>
+    <div class="sidebar-background"></div>
+</div>
+<!-- Left Sidebar End -->
+<!-- Vertical Overlay-->
+<div class="vertical-overlay"></div>

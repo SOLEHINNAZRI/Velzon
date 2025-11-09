@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .container {
+      display: flex;
+      gap: 2rem;
+    }
+    .form-container, .table-container {
+      background: #fff;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .form-container {
+      flex: 1;
+      max-width: 400px;
+    }
+    .table-container {
+      flex: 2;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    #notes {
+      min-height: 150px;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #eee;
+    }
+    td img {
+      max-height: 40px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Form Section -->
+  <div class="form-container">
+    <h2>Add Employee</h2>
+    <form id="employeeForm">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="text" id="position" placeholder="Position" required />
+      <input type="text" id="department" placeholder="Department" required />
+      <input type="file" id="photoInput" accept="image/*" />
+      <div id="notes" contenteditable="true" placeholder="Notes..."></div>
+      <button type="submit">Add Employee</button>
+    </form>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-container">
+    <h2>Employee List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Department</th>
+        </tr>
+      </thead>
+      <tbody id="employeeTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('employeeForm');
+  const nameInput = document.getElementById('name');
+  const positionInput = document.getElementById('position');
+  const departmentInput = document.getElementById('department');
+  const photoInput = document.getElementById('photoInput');
+  const notes = document.getElementById('notes');
+  const tableBody = document.getElementById('employeeTableBody');
+
+  let employees = JSON.parse(localStorage.getItem('employees')) || [];
+
+  function renderEmployees() {
+    tableBody.innerHTML = '';
+    employees.forEach(emp => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${emp.photo ? '<img src="'+emp.photo+'" />' : ''}</td>
+        <td>${emp.name}</td>
+        <td>${emp.position}</td>
+        <td>${emp.department}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = nameInput.value.trim();
+    const position = positionInput.value.trim();
+    const department = departmentInput.value.trim();
+    const noteContent = notes.innerHTML.trim();
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const photoData = ev.target.result;
+      const newEmp = { name, position, department, notes: noteContent, photo: photoData };
+      employees.unshift(newEmp);
+      localStorage.setItem('employees', JSON.stringify(employees));
+      renderEmployees();
+      form.reset();
+      notes.innerHTML = '';
+    };
+    if (photoInput.files[0]) {
+      reader.readAsDataURL(photoInput.files[0]);
+    } else {
+      const newEmp = { name, position, department, notes: noteContent, photo: '' };
+      employees.unshift(newEmp);
+      localStorage.setItem('employees', JSON.stringify(employees));
+      renderEmployees();
+      form.reset();
+      notes.innerHTML = '';
+    }
+  });
+
+  renderEmployees();
+</script>
+
+</body>
+</html>

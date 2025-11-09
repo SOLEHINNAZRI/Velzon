@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Blog Table</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 2rem; }
+    h2 { text-align: center; margin-bottom: 1rem; }
+    form { background: #fff; padding: 1rem; border: 1px solid #ccc; max-width: 700px; margin: 0 auto 2rem auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, textarea { width: 100%; margin-bottom: 1rem; padding: 0.5rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 0.5rem 1rem; font-size: 1rem; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #0056b3; }
+    table { width: 100%; max-width: 900px; margin: 0 auto; border-collapse: collapse; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    th { background-color: #eee; }
+    td img { height: 60px; border-radius: 4px; }
+    .actions button { margin-right: 0.5rem; }
+    .delete { background-color: #dc3545; color: white; }
+    .edit { background-color: #6c757d; color: white; }
+    td.id-col { text-align: right; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h2>Admin Blog Posting</h2>
+
+<form id="blogForm">
+  <input type="text" id="title" placeholder="Blog Title" required />
+  <textarea id="content" rows="5" placeholder="Blog Content" required></textarea>
+  <input type="file" id="image" accept="image/*" />
+  <button type="submit">Post Blog</button>
+</form>
+
+<table id="postTable">
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Title</th>
+      <th>Content</th>
+      <th>Timestamp</th>
+      <th class="id-col">ID</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  const blogForm = document.getElementById('blogForm');
+  const titleInput = document.getElementById('title');
+  const contentInput = document.getElementById('content');
+  const imageInput = document.getElementById('image');
+  const postTableBody = document.querySelector('#postTable tbody');
+
+  let posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
+
+  function generateID() {
+    return 'ID-' + Math.random().toString(36).substr(2, 9);
+  }
+
+  function renderPosts() {
+    postTableBody.innerHTML = '';
+    posts.forEach((post, index) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${post.image ? '<img src="' + post.image + '" />' : ''}</td>
+        <td>${post.title}</td>
+        <td>${post.content}</td>
+        <td>${post.timestamp}</td>
+        <td class="id-col">${post.id}</td>
+        <td class="actions">
+          <button class="edit" onclick="editPost(${index})">Edit</button>
+          <button class="delete" onclick="deletePost(${index})">Delete</button>
+        </td>
+      `;
+      postTableBody.appendChild(row);
+    });
+  }
+
+  blogForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
+    const timestamp = new Date().toLocaleString();
+    const id = generateID();
+
+    if (!title || !content) return;
+
+    if (imageInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function() {
+        savePost({ id, title, content, image: reader.result, timestamp });
+      };
+      reader.readAsDataURL(imageInput.files[0]);
+    } else {
+      savePost({ id, title, content, image: '', timestamp });
+    }
+  });
+
+  function savePost(post) {
+    posts.unshift(post);
+    localStorage.setItem('blogPosts', JSON.stringify(posts));
+    renderPosts();
+    blogForm.reset();
+  }
+
+  function editPost(index) {
+    const post = posts[index];
+    titleInput.value = post.title;
+    contentInput.value = post.content;
+    posts.splice(index, 1);
+    localStorage.setItem('blogPosts', JSON.stringify(posts));
+    renderPosts();
+  }
+
+  function deletePost(index) {
+    posts.splice(index, 1);
+    localStorage.setItem('blogPosts', JSON.stringify(posts));
+    renderPosts();
+  }
+
+  renderPosts();
+</script>
+
+</body>
+</html>

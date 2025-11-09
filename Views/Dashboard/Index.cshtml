@@ -1,0 +1,387 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    ViewBag.pTitle = "Dashboard";
+    ViewBag.pageTitle = "Dashboards";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <!-- jsvectormap css -->
+    <link href="~/assets/libs/jsvectormap/jsvectormap.min.css" rel="stylesheet" type="text/css" />
+    <!--Swiper slider css-->
+    <link href="~/assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="~/assets/libs/glightbox/css/glightbox.min.css">
+    <!--Swiper slider css-->
+    <link href="~/assets/libs/swiper/swiper-bundle.min.css" rel="stylesheet" type="text/css" />
+}
+
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f9f9f9;
+    }
+    form {
+      background: #fff;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      max-width: 600px;
+      margin: 0 auto 2rem auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: left;
+    }
+    th {
+      background-color: #eee;
+    }
+    .offcanvas-body img {
+      max-width: 100%;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+    }
+  </style>
+
+<div class="row">
+    <!-- Carousel Column -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header align-items-center d-flex">
+                <h4 class="card-title mb-0 flex-grow-1">
+                    Welcome to RP Chemicals Malaysia
+                    Your corporate dashboard and portal
+                </h4>
+            </div>
+            <div class="card-body">
+                <div id="carouselExampleCaption" class="carousel slide w-100" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="~/assets/images/scs1.jpg"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Slide 1">
+                            <div class="carousel-caption text-white-50">
+                                <h5 class="text-white">Working from home little spot</h5>
+                                <p>Consistency piques people’s interest...</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                        <img src="~/assets/images/scs2.jpg"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Slide 2">
+                            <div class="carousel-caption text-white-50">
+                                <h5 class="text-white">Sunrise above a beach</h5>
+                                <p>Opposites attract — even in font styles...</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/assets/images/scs4.jpg"
+                                 class="d-block w-100 img-fluid"
+                                 alt="Slide 4">
+                            <div class="carousel-caption text-white-50">
+                                <h5 class="text-white">Golden Gate Bridge clouds</h5>
+                                <p>Adjust letter spacing until it looks right...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="carousel-control-prev" href="#carouselExampleCaption" role="button" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </a>
+                    <a class="carousel-control-next" href="#carouselExampleCaption" role="button" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Activities + Calendar in Separate Cards -->
+    <div class="col-lg-4">
+        <!-- Activities Card -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Happenings</h5>
+               
+   <!-- Table -->
+<!-- Table -->
+<table id="postTable" class="table">
+  <thead>
+    <tr>
+    
+      <th>Title</th>
+      <th>Timestamp</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<!-- Offcanvas Viewer -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="viewCanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="viewTitle">Post Title</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <img id="viewImage" src="" alt="Post Image" style="max-width:100%;border-radius:4px;display:none;" />
+    <div id="viewContent"></div>
+    <p class="text-muted mt-3" id="viewTimestamp"></p>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const postTableBody = document.querySelector('#postTable tbody');
+  const viewTitle = document.getElementById('viewTitle');
+  const viewImage = document.getElementById('viewImage');
+  const viewContent = document.getElementById('viewContent');
+  const viewTimestamp = document.getElementById('viewTimestamp');
+  const viewCanvas = new bootstrap.Offcanvas(document.getElementById('viewCanvas'));
+
+  let posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
+
+  function renderPosts() {
+    postTableBody.innerHTML = '';
+    posts.forEach((post, index) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        
+        <td>${post.title  || index+1}</td>
+        <td>${post.timestamp}</td>
+        <td><button class="btn btn-sm btn-secondary" onclick="viewPost(${index})">View</button></td>
+      `;
+      postTableBody.appendChild(row);
+    });
+  }
+
+  window.viewPost = function(index) {
+    const post = posts[index];
+    viewTitle.textContent = post.title;
+    viewContent.innerHTML = post.content;
+    viewTimestamp.textContent = post.timestamp;
+
+    if (post.image) {
+      viewImage.src = post.image;
+      viewImage.style.display = 'block';
+    } else {
+      viewImage.style.display = 'none';
+    }
+
+    viewCanvas.show();
+  };
+
+  renderPosts();
+});
+</script>
+
+        <!-- Calendar Card -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Schedule</h5>
+                <div id="calendar"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card text-center mb-4">
+    <div class="card-body">
+        <h5 class="card-title text-danger">HSSE Statistics</h5>
+        <p class="text-muted">Tap below to view latest safety metrics and incident data.</p>
+        <button class="btn btn-success btn-lg w-100"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasHSSE"
+                aria-controls="offcanvasHSSE">
+            Open HSSE Panel
+        </button>
+    </div>
+</div>
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasHSSE"
+     style="height: 70vh;" aria-labelledby="offcanvasHSSELabel">
+
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasHSSELabel">HSSE Dashboard</h5>
+        <button type="button" class="btn-close text-reset"  data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+
+        <!-- Line Chart -->
+        <div class="mb-4">
+            <h6 class="text-muted">Monthly Incident Trends</h6>
+            <div id="hsseLineChart" style="height: 300px;"></div>
+        </div>
+
+        <!-- File Upload -->
+        <div class="mb-4">
+            <h6 class="text-muted">Upload HSSE Report</h6>
+            <form>
+                <div class="input-group">
+                    <input type="file" class="form-control" id="hsseFileUpload">
+                    <button class="btn btn-outline-primary" type="submit">Upload</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabbed Table -->
+        <ul class="nav nav-tabs mb-3" id="hsseTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="uploaded-tab" data-bs-toggle="tab" data-bs-target="#uploaded" type="button" role="tab">Uploaded Files</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#review" type="button" role="tab">Pending Review</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="hsseTabContent">
+            <div class="tab-pane fade show active" id="uploaded" role="tabpanel">
+                <table class="table table-bordered table-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Filename</th>
+                            <th>Uploaded By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>incident_report_oct.pdf</td>
+                            <td>John Doe</td>
+                            <td>01 Nov 2025</td>
+                        </tr>
+                        <tr>
+                            <td>near_miss_log.xlsx</td>
+                            <td>Jane Smith</td>
+                            <td>28 Oct 2025</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tab-pane fade" id="review" role="tabpanel">
+                <p class="text-muted">No files pending review.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+                            </div>
+                        </div>
+                                <div class="main-content">
+
+       
+       
+                
+            @Html.Partial("~/Views/Shared/_footer.cshtml")
+       
+
+    </div>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+    var options = {
+      chart: {
+        type: 'line',
+        height: 300
+      },
+      series: [{
+        name: 'Incidents',
+        data: [3, 2, 4, 1, 5, 2, 0, 1, 3, 2, 1, 0]
+      }],
+      xaxis: {
+        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      },
+      colors: ['#f06548']
+    };
+
+    var chart = new ApexCharts(document.querySelector("#hsseLineChart"), options);
+    chart.render();
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 400,
+        events: [
+          {
+            title: 'Trip Planning',
+            start: '2021-12-08',
+            description: 'Relax and take it easy...',
+          },
+          {
+            title: 'Velzon Project Discussion',
+            start: '2021-12-08',
+            description: 'Interpret and describe findings...',
+          },
+          {
+            title: 'Client Meeting (Nancy Martino)',
+            start: '2021-12-08',
+            description: 'Understand client needs...',
+          },
+          {
+            title: 'Designer & Developer Meeting',
+            start: '2021-12-08',
+            description: 'Weekly planning and updates...',
+          },
+          {
+            title: 'Company Activity',
+            start: '2021-12-05',
+            description: 'Wow...!!! What a Journey So Far...!!!',
+          }
+        ]
+      });
+      calendar.render();
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@section scripts {
+   
+
+    <!--Swiper slider js-->
+    <script src="~/assets/libs/swiper/swiper-bundle.min.js"></script>
+
+    <!-- swiper.init js -->
+    <script src="~/assets/js/pages/swiper.init.js"></script>
+    <script src="~/assets/libs/glightbox/js/glightbox.min.js"></script>
+    <!-- prismjs plugin -->
+    <script src="~/assets/libs/prismjs/prism.js"></script>
+        <!-- Chart JS -->
+
+        <script src="~/assets/libs/chart.js/chart.umd.js"></script>
+
+        <!-- chartjs init -->
+        <script src="~/assets/js/pages/chartjs.init.js"></script>
+    <!-- App js -->
+    <script src="~/assets/js/app.js"></script>
+
+}
